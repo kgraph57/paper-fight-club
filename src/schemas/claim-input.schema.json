@@ -2,13 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Paper Fight Club Claim Input",
   "type": "object",
-  "required": ["domain", "claim", "supporting_papers", "contradicting_papers"],
+  "required": ["supporting_papers", "contradicting_papers"],
+  "anyOf": [
+    { "required": ["claim"] },
+    { "required": ["sns_text"] }
+  ],
   "properties": {
     "domain": {
       "type": "string",
       "enum": ["運動", "睡眠", "栄養"]
     },
     "claim": {
+      "type": "string",
+      "minLength": 3
+    },
+    "sns_text": {
       "type": "string",
       "minLength": 3
     },
@@ -70,4 +78,3 @@
     }
   }
 }
-

@@ -1,0 +1,16 @@
+{
+  "name": "paper-fight-club",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evidence-level evaluator for medical claims",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "evaluate": "node src/cli.js --input src/demo/sample-claim.json --format both",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

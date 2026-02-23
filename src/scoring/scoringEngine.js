@@ -1,3 +1,10 @@
+const {
+  buildFreshnessSummary,
+  buildTraceabilitySummary,
+  buildLimitationSummary,
+  buildReviewFlags,
+} = require("../analysis/evaluationInsights");
+
 const DESIGN_SCORE_MAP = {
   meta_analysis_rct: 30,
   rct_large: 28,
@@ -130,6 +137,18 @@ function evaluateClaim(input, referenceYear = new Date().getFullYear()) {
     contradictScore,
   });
 
+  const allPapers = [...support, ...contradict];
+  const freshness = buildFreshnessSummary(allPapers, referenceYear);
+  const traceability = buildTraceabilitySummary(allPapers);
+  const limitationSummary = buildLimitationSummary(supportBreakdown, contradictBreakdown);
+  const reviewFlags = buildReviewFlags({
+    certainty,
+    freshness,
+    traceability,
+    supportCount: support.length,
+    contradictionCount: contradict.length,
+  });
+
   return {
     claim: input.claim,
     domain: input.domain,
@@ -140,6 +159,18 @@ function evaluateClaim(input, referenceYear = new Date().getFullYear()) {
       contradict_average: Number(contradictScore.toFixed(1)),
       delta: Number((supportScore - contradictScore).toFixed(1)),
     },
+    evidence_overview: {
+      supporting_paper_count: support.length,
+      contradicting_paper_count: contradict.length,
+    },
+    freshness,
+    traceability,
+    limitation_summary: limitationSummary,
+    review_flags: reviewFlags,
+    metadata: {
+      evaluated_at_utc: new Date().toISOString(),
+      reference_year: referenceYear,
+    },
     support_breakdown: supportBreakdown,
     contradiction_breakdown: contradictBreakdown,
   };
@@ -149,4 +180,3 @@ module.exports = {
   evaluateClaim,
   scorePaper,
 };
-

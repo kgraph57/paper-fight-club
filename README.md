@@ -18,6 +18,10 @@
 - `docs/service-spec-ja.md`: サービス仕様
 - `docs/evidence-scoring-model-ja.md`: 採点モデル
 - `docs/mvp-backlog-ja.md`: 実装バックログ
+- `src/scoring/scoringEngine.js`: 採点ロジック
+- `src/validation/validateClaimInput.js`: 入力検証
+- `src/server.js`: HTTP API
+- `test/`: 自動テスト
 
 ## Quick Start
 
@@ -30,7 +34,59 @@
 ## Scoring Engine Demo
 
 ```bash
-node src/cli.js src/demo/sample-claim.json
+node src/cli.js --input src/demo/sample-claim.json --format both
 ```
 
 入力JSONは `src/schemas/claim-input.schema.json` を参照。
+
+## API Server
+
+```bash
+node src/server.js
+```
+
+- `GET /health`
+- `POST /api/parse-claim`
+- `POST /api/extract-citations`
+- `POST /api/evaluate`
+
+### `POST /api/evaluate` request example
+
+```json
+{
+  "domain": "運動",
+  "claim": "予防医療で1日1万歩は必須である",
+  "supporting_papers": [
+    {
+      "id": "S1",
+      "title": "Example supporting paper",
+      "design": "prospective_cohort",
+      "bias_risk": "some_concerns",
+      "year": 2024
+    }
+  ],
+  "contradicting_papers": [
+    {
+      "id": "C1",
+      "title": "Example contradicting paper",
+      "design": "meta_analysis_rct",
+      "bias_risk": "low",
+      "year": 2025
+    }
+  ]
+}
+```
+
+### `POST /api/extract-citations` request example
+
+```json
+{
+  "sns_text": "論文はこちら DOI:10.1000/xyz123 PMID:31234567"
+}
+```
+
+## Tests
+
+```bash
+npm test
+```
