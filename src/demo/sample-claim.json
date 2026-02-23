@@ -1,0 +1,57 @@
+{
+  "domain": "運動",
+  "claim": "予防医療で1日1万歩は必須である",
+  "supporting_papers": [
+    {
+      "id": "S1",
+      "title": "High daily step counts and mortality outcomes",
+      "doi": "10.0000/example.s1",
+      "design": "prospective_cohort",
+      "bias_risk": "some_concerns",
+      "year": 2024,
+      "reproducibility": "moderate",
+      "applicability": "high",
+      "effect": { "magnitude": 0.35, "ci_width": 0.2, "p_value": 0.01 },
+      "limitations": ["Residual confounding", "Healthy user bias"]
+    },
+    {
+      "id": "S2",
+      "title": "Step count meta-analysis in adults",
+      "pmid": "00000002",
+      "design": "meta_analysis_rct",
+      "bias_risk": "low",
+      "year": 2023,
+      "reproducibility": "high",
+      "applicability": "moderate",
+      "effect": { "magnitude": 0.4, "ci_width": 0.15, "p_value": 0.001 },
+      "limitations": ["Heterogeneity across cohorts"]
+    }
+  ],
+  "contradicting_papers": [
+    {
+      "id": "C1",
+      "title": "Benefits observed below 10000 steps",
+      "pmid": "00000003",
+      "design": "meta_analysis_rct",
+      "bias_risk": "low",
+      "year": 2025,
+      "reproducibility": "high",
+      "applicability": "high",
+      "effect": { "magnitude": 0.45, "ci_width": 0.12, "p_value": 0.001 },
+      "limitations": ["Endpoint definitions varied"]
+    },
+    {
+      "id": "C2",
+      "title": "Plateau effects around 7000-8000 steps",
+      "doi": "10.0000/example.c2",
+      "design": "prospective_cohort",
+      "bias_risk": "some_concerns",
+      "year": 2022,
+      "reproducibility": "moderate",
+      "applicability": "high",
+      "effect": { "magnitude": 0.3, "ci_width": 0.25, "p_value": 0.02 },
+      "limitations": ["Device differences"]
+    }
+  ]
+}
+

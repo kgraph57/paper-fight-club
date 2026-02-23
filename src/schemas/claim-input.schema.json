@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paper Fight Club Claim Input",
+  "type": "object",
+  "required": ["domain", "claim", "supporting_papers", "contradicting_papers"],
+  "properties": {
+    "domain": {
+      "type": "string",
+      "enum": ["運動", "睡眠", "栄養"]
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 3
+    },
+    "supporting_papers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/paper" }
+    },
+    "contradicting_papers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/paper" }
+    }
+  },
+  "$defs": {
+    "paper": {
+      "type": "object",
+      "required": ["id", "title", "design", "bias_risk", "year"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "doi": { "type": "string" },
+        "pmid": { "type": "string" },
+        "design": {
+          "type": "string",
+          "enum": [
+            "meta_analysis_rct",
+            "rct_large",
+            "rct",
+            "prospective_cohort",
+            "retrospective_observational",
+            "case_series_or_expert_opinion"
+          ]
+        },
+        "bias_risk": {
+          "type": "string",
+          "enum": ["low", "some_concerns", "high"]
+        },
+        "year": { "type": "integer", "minimum": 1900 },
+        "reproducibility": {
+          "type": "string",
+          "enum": ["high", "moderate", "low"]
+        },
+        "applicability": {
+          "type": "string",
+          "enum": ["high", "moderate", "low"]
+        },
+        "effect": {
+          "type": "object",
+          "properties": {
+            "magnitude": { "type": "number" },
+            "ci_width": { "type": "number" },
+            "p_value": { "type": "number" }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+
