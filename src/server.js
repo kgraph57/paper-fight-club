@@ -2,6 +2,7 @@
 const http = require("http");
 const { evaluateWithValidation, prepareInput } = require("./services/evaluationService");
 const { extractCitations } = require("./analysis/citationExtractor");
+const { enrichCitationInput } = require("./services/citationEnrichmentService");
 
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY_BYTES = 1024 * 1024;
@@ -52,7 +53,9 @@ function routeMethodNotAllowed(res) {
   sendJson(res, 405, { error: "Method Not Allowed" });
 }
 
-function createServer() {
+function createServer(options = {}) {
+  const fetchImpl = options.fetchImpl;
+
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -97,6 +100,43 @@ function createServer() {
         sendJson(res, 200, {
           ...citations,
           total: citations.dois.length + citations.pmids.length,
+        });
+      } catch (error) {
+        sendJson(res, 400, { error: error.message });
+      }
+      return;
+    }
+
+    if (url.pathname === "/api/enrich-citations") {
+      if (req.method !== "POST") {
+        routeMethodNotAllowed(res);
+        return;
+      }
+
+      try {
+        const body = await parseBody(req);
+        const enriched = await enrichCitationInput(body, { fetchImpl });
+        sendJson(res, 200, enriched);
+      } catch (error) {
+        sendJson(res, 400, { error: error.message });
+      }
+      return;
+    }
+
+    if (url.pathname === "/api/triage-post") {
+      if (req.method !== "POST") {
+        routeMethodNotAllowed(res);
+        return;
+      }
+
+      try {
+        const body = await parseBody(req);
+        const prepared = prepareInput(body);
+        const enrichment = await enrichCitationInput(body, { fetchImpl });
+        sendJson(res, 200, {
+          claim: prepared.claim || null,
+          inferred_domain: prepared.domain || null,
+          ...enrichment,
         });
       } catch (error) {
         sendJson(res, 400, { error: error.message });

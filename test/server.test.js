@@ -10,6 +10,20 @@ function loadSampleClaim() {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
+function createFetchMock(routes) {
+  return async (url) => {
+    const route = routes.find((item) => url.includes(item.contains));
+    if (!route) {
+      return { ok: false, status: 404, json: async () => ({}) };
+    }
+    return {
+      ok: route.ok !== false,
+      status: route.status || 200,
+      json: async () => route.body,
+    };
+  };
+}
+
 function requestJson(server, method, pathname, payload) {
   return new Promise((resolve, reject) => {
     const address = server.address();
@@ -44,7 +58,21 @@ function requestJson(server, method, pathname, payload) {
 }
 
 test("server health and evaluate endpoints", async (t) => {
-  const server = createServer();
+  const fetchImpl = createFetchMock([
+    {
+      contains: "api.crossref.org/works",
+      body: {
+        message: {
+          title: ["Mock DOI paper"],
+          DOI: "10.1000/mock",
+          "container-title": ["Mock Journal"],
+          created: { "date-parts": [[2024, 1, 1]] },
+        },
+      },
+    },
+  ]);
+
+  const server = createServer({ fetchImpl });
   try {
     await new Promise((resolve, reject) => {
       const onError = (error) => {
@@ -78,6 +106,26 @@ test("server health and evaluate endpoints", async (t) => {
     });
     assert.equal(parse.statusCode, 200);
     assert.equal(parse.body.inferred_domain, "運動");
+
+    const extract = await requestJson(server, "POST", "/api/extract-citations", {
+      sns_text: "DOI:10.1000/mock",
+    });
+    assert.equal(extract.statusCode, 200);
+    assert.equal(extract.body.total, 1);
+
+    const enrich = await requestJson(server, "POST", "/api/enrich-citations", {
+      sns_text: "DOI:10.1000/mock",
+    });
+    assert.equal(enrich.statusCode, 200);
+    assert.equal(enrich.body.summary.total, 1);
+    assert.equal(enrich.body.summary.ok, 1);
+
+    const triage = await requestJson(server, "POST", "/api/triage-post", {
+      sns_text: "論文で1日1万歩が重要 DOI:10.1000/mock",
+    });
+    assert.equal(triage.statusCode, 200);
+    assert.ok(triage.body.claim);
+    assert.equal(triage.body.summary.total, 1);
 
     const evaluate = await requestJson(server, "POST", "/api/evaluate", loadSampleClaim());
     assert.equal(evaluate.statusCode, 200);

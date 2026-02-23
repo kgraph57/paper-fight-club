@@ -48,6 +48,8 @@ node src/server.js
 - `GET /health`
 - `POST /api/parse-claim`
 - `POST /api/extract-citations`
+- `POST /api/enrich-citations`
+- `POST /api/triage-post`
 - `POST /api/evaluate`
 
 ### `POST /api/evaluate` request example
@@ -82,6 +84,22 @@ node src/server.js
 ```json
 {
   "sns_text": "論文はこちら DOI:10.1000/xyz123 PMID:31234567"
+}
+```
+
+### `POST /api/enrich-citations` request example
+
+```json
+{
+  "sns_text": "論文はこちら DOI:10.1000/xyz123 PMID:31234567"
+}
+```
+
+### `POST /api/triage-post` request example
+
+```json
+{
+  "sns_text": "論文で1日1万歩は必須という主張 DOI:10.1000/xyz123"
 }
 ```
 
