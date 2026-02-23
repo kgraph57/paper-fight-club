@@ -1,0 +1,145 @@
+:root {
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --text: #13222e;
+  --muted: #5e7486;
+  --accent: #0d6ea8;
+  --accent-strong: #05527f;
+  --border: #d6e2ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top right, #d5eaf8 0%, transparent 36%),
+    radial-gradient(circle at 20% 80%, #e7f3d8 0%, transparent 34%),
+    var(--bg);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+}
+
+.hero {
+  padding: 18px 4px 20px;
+}
+
+.hero .label {
+  margin: 0;
+  color: var(--accent-strong);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.15;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 18px;
+  box-shadow: 0 14px 24px rgba(19, 34, 46, 0.05);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font: 500 14px/1.5 "SF Mono", "Consolas", "Menlo", monospace;
+  resize: vertical;
+  min-height: 300px;
+  background: #fbfdff;
+}
+
+.output {
+  margin: 0;
+  min-height: 260px;
+  white-space: pre-wrap;
+  background: #101b24;
+  color: #d9edf8;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #2b3f50;
+  font: 500 13px/1.5 "SF Mono", "Consolas", "Menlo", monospace;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-top: 16px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .actions {
+    width: 100%;
+  }
+}
+

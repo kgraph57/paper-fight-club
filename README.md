@@ -90,3 +90,13 @@ node src/server.js
 ```bash
 npm test
 ```
+
+## GitHub Pages
+
+このリポジトリは `web/` を GitHub Pages として公開できます。
+
+1. `main` に push すると `.github/workflows/deploy-pages.yml` が実行される
+2. GitHub の `Settings > Pages` で `Build and deployment` を `GitHub Actions` にする
+3. 公開URLは通常 `https://kgraph57.github.io/paper-fight-club/`
+
+Pages で開く静的UIは `web/index.html` です。
