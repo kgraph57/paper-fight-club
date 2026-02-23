@@ -100,3 +100,10 @@ npm test
 3. 公開URLは通常 `https://kgraph57.github.io/paper-fight-club/`
 
 Pages で開く静的UIは `web/index.html` です。
+
+## Planning Docs
+
+- `docs/planning/requirements-spec.md`
+- `docs/planning/competitive-analysis.md`
+- `docs/planning/prior-case-analysis.md`
+- `docs/planning/go-to-market-plan.md`
